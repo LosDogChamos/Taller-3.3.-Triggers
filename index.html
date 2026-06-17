@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infografía · Triggers Northwind & Pubs</title>
+  <!-- Font Awesome 6 (versión gratuita) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f5f9fc 0%, #e6edf4 100%);
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .infografia {
+      max-width: 1300px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(2px);
+      border-radius: 2.5rem;
+      padding: 2rem 2rem 1.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 20, 40, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: all 0.2s;
+    }
+
+    /* cabecera */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      border-bottom: 2px dashed #2c3e70;
+      padding-bottom: 1.2rem;
+    }
+
+    .header h1 {
+      font-weight: 600;
+      font-size: 2.2rem;
+      color: #0b2545;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .header h1 i {
+      color: #2a6f97;
+      font-size: 2rem;
+    }
+
+    .badge-equipo {
+      background: #1d3557;
+      padding: 0.6rem 1.5rem;
+      border-radius: 60px;
+      color: white;
+      font-weight: 500;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge-equipo i {
+      color: #f1c40f;
+    }
+
+    /* grid de triggers */
+    .grid-triggers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.8rem;
+      margin: 2rem 0 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.5rem 1.5rem 1.8rem;
+      box-shadow: 0 8px 24px rgba(0, 20, 40, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.25s;
+      border: 1px solid #ffffff70;
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 35px -8px rgba(18, 52, 77, 0.2);
+      border-color: #b6d0e2;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .card-header .icon-circle {
+      width: 44px;
+      height: 44px;
+      background: #e3edf5;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1a4972;
+      font-size: 1.4rem;
+    }
+
+    .card-header h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #0a2647;
+      letter-spacing: -0.3px;
+    }
+
+    .badge-bd {
+      background: #d4e2ed;
+      border-radius: 40px;
+      padding: 0.2rem 0.9rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #1f4e6f;
+      margin-left: auto;
+    }
+
+    .card-body {
+      flex: 1;
+    }
+
+    .card-body p {
+      font-size: 0.92rem;
+      color: #1e2f44;
+      line-height: 1.5;
+      margin-bottom: 0.7rem;
+    }
+
+    .card-body .code-snippet {
+      background: #f0f5fa;
+      border-radius: 18px;
+      padding: 0.8rem 1rem;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 0.7rem;
+      border-left: 4px solid #2f6f9f;
+      color: #1a3853;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0.75rem 0;
+      background: #e9f0f7;
+    }
+
+    .meta-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      font-size: 0.75rem;
+      color: #2a4b6a;
+      background: #eef5fc;
+      padding: 0.6rem 1rem;
+      border-radius: 30px;
+      margin-top: 0.5rem;
+    }
+
+    .meta-info i {
+      width: 1.2rem;
+      color: #2f6f9f;
+    }
+
+    .tag {
+      background: #cbdde9;
+      padding: 0.2rem 0.8rem;
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 0.7rem;
+    }
+
+    .footer-biblio {
+      margin-top: 2.5rem;
+      padding-top: 1.8rem;
+      border-top: 2px solid #c3d7e8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+
+    .biblio {
+      background: #eaf1f9;
+      padding: 1.2rem 2rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      color: #10344e;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .biblio i {
+      margin-right: 0.6rem;
+      color: #1f5680;
+    }
+
+    .biblio span {
+      font-weight: 500;
+    }
+
+    .creditos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+      color: #1f3b57;
+      font-size: 0.85rem;
+    }
+
+    .creditos i {
+      margin-right: 0.2rem;
+    }
+
+    .badge-universidad {
+      background: #0b2545;
+      color: white;
+      padding: 0.3rem 1.3rem;
+      border-radius: 30px;
+      font-weight: 500;
+      font-size: 0.75rem;
+    }
+
+    /* responsive */
+    @media (max-width: 650px) {
+      .infografia { padding: 1.5rem 1rem; }
+      .header { flex-direction: column; align-items: start; gap: 0.8rem; }
+      .header h1 { font-size: 1.8rem; }
+    }
+
+    /* detalles extra */
+    .highlight {
+      background: #f9e79f;
+      padding: 0.1rem 0.4rem;
+      border-radius: 12px;
+    }
+
+    .db-name {
+      font-weight: 700;
+      color: #134b73;
+    }
+
+    hr {
+      border: 1px solid #d0dfeb;
+      margin: 0.2rem 0 0.5rem;
+    }
+
+    .small-note {
+      font-size: 0.7rem;
+      color: #3b5e7a;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+<div class="infografia">
+
+  <!-- Encabezado -->
+  <div class="header">
+    <h1>
+      <i class="fas fa-database"></i> 
+      Triggers · Northwind & Pubs
+    </h1>
+    <div class="badge-equipo">
+      <i class="fas fa-users"></i> Los Dog Chamos 2.0 · ahora sí
+    </div>
+  </div>
+
+  <!-- Grid de triggers (10 tarjetas) -->
+  <div class="grid-triggers">
+
+    <!-- 1. Northwind – TR_OrderDetails_UpdateStock -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-circle"><i class="fas fa-boxes"></i></div>
+        <h3>UpdateStock</h3>
+        <span class="badge-bd"><i class="fas fa-leaf"></i> Northwind</span>
+      </div>
+      <div class="card-body">
+        <p><i class="fas fa-sync-alt" style="color:#1f6d9e;"></i> Actualiza inventario al registrar venta. Descuenta <strong>stock</strong> en <span class="db-name">Products</span>.</p>
+        <div class="code-snippet">TR_OrderDetails_UpdateStock<br>AFTER INSERT</div>
+        <div class="meta-info">
+          <span><i class="fas fa-table"></i> Order Details</span>
+          <span><i class="fas fa-arrow-right"></i> Products.UnitsInStock</span>
+          <span class="tag">automático</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Northwind – TR_Products_AuditChanges -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-circle"><i class="fas fa-clipboard-list"></i></div>
+        <h3>AuditChanges</h3>
+        <span class="badge-bd"><i class="fas fa-leaf"></i> Northwind</span>
+      </div>
+      <div class="card-body">
+        <p><i class="fas fa-history"></i> Auditoría de productos: registra <strong>INSERT, UPDATE, DELETE</strong> en tabla de historial.</p>
+        <div class="code-snippet">TR_Products_AuditChanges<br>FOR INSERT, UPDATE, DELETE</div>
+        <div class="meta-info">
+          <span><i class="fas fa-edit"></i> Products</span>
+          <span><i class="fas fa-user-check"></i> SYSTEM_USER</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Northwind – TR_Customers_PreventDelete -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-circle"><i class="fas fa-user-slash"></i></div>
+        <h3>PreventDelete</h3>
+        <span class="badge-bd"><i class="fas fa-leaf"></i> Northwind</span>
+      </div>
+      <div class="card-body">
+        <p><i class="fas fa-ban" style="color:#b34040;"></i> Bloquea eliminación de clientes con pedidos asociados (integridad).</p>
+        <div class="code-snippet">TR_Customers_PreventDelete<br>FOR DELETE</div>
+        <div class="meta-info">
+          <span><i class="fas fa-user"></i> Customers</span>
+          <span><i class="fas fa-shopping-cart"></i> Orders</span>
+          <span class="tag">ROLLBACK</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Northwind – TR_Products_PriceLimit -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-circle"><i class="fas fa-tag"></i></div>
+        <h3>PriceLimit</h3>
+        <span class="badge-bd"><i class="fas fa-leaf"></i> Northwind</span>
+      </div>
+      <div class="card-body">
+        <p><i class="fas fa-percent"></i> Controla incremento de precio: no permite subidas <strong>&gt;20%</strong>.</p>
+        <div class="code-snippet">TR_Products_PriceLimit<br>FOR UPDATE (price)</div>
+        <div class="meta-info">
+          <span><i class="fas fa-dollar-sign"></i> Products.UnitPrice</span>
+          <span><i class="fas fa-exclamation-triangle"></i> límite 20%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Northwind – TR_OrderDetails_CheckStock -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-circle"><i class="fas fa-check-double"></i></div>
+        <h3>CheckStock</h3>
+        <span class="badge-bd"><i class="fas fa-leaf"></i> Northwind</span>
+      </div>
+      <div class="card-body">
+        <p><i class="fas fa-warehouse"></i> Verifica stock antes de insertar detalle de pedido. Cancela si insuficiente.</p>
+        <div class="code-snippet">TR_OrderDetails_CheckStock<br>BEFORE INSERT (simulado)</div>
+        <div class="meta-info">
+          <span><i class="fas fa-cubes"></i> Products.UnitsInStock</span>
+          <span><i class="fas fa-times-circle"></i> ROLLBACK</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Pubs – Auditoría precio (tr_titles_PriceAudit) -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-circle"><i class="fas fa-file-invoice"></i></div>
+        <h3>PriceAudit</h3>
+        <span class="badge-bd"><i class="fas fa-book"></i> Pubs</span>
+      </div>
+      <div class="card-body">
+        <p><i class="fas fa-pen-alt"></i> Historial de cambios de precio en <span class="db-name">titles</span>. Guarda old/new price, usuario y fecha.</p>
+        <div class="code-snippet">tr_titles_PriceAudit<br>FOR UPDATE (price)</div>
+        <div class="meta-info">
+          <span><i class="fas fa-history"></i> audit_price_changes</span>
+          <span><i class="fas fa-user"></i> SYSTEM_USER</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Pubs – Validación cantidad máxima (tr_sales_ValidateQuantity) -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-circle"><i class="fas fa-cart-plus"></i></div>
+        <h3>ValidateQuantity</h3>
+        <span class="badge-bd"><i class="fas fa-book"></i> Pubs</span>
+      </div>
+      <div class="card-body">
+        <p><i class="fas fa-ban" style="color:#b34040;"></i> Límite de <strong>500 unidades</strong> por venta. Cancela transacción si se excede.</p>
+        <div class="code-snippet">tr_sales_ValidateQuantity<br>FOR INSERT, UPDATE</div>
+        <div class="meta-info">
+          <span><i class="fas fa-file-invoice"></i> sales.qty</span>
+          <span><i class="fas fa-exclamation"></i> &gt; 500</span>
+          <span class="tag">ROLLBACK</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Pubs – Integridad autores (tr_authors_PreventDeleteActiveContract) -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-circle"><i class="fas fa-user-edit"></i></div>
+        <h3>PreventDeleteActive</h3>
+        <span class="badge-bd"><i class="fas fa-book"></i> Pubs</span>
+      </div>
+      <div class="card-body">
+        <p><i class="fas fa-handshake"></i> Impide eliminar autores con <strong>contrato activo</strong> (contract = 1).</p>
+        <div class="code-snippet">tr_authors_PreventDeleteActiveContract<br>FOR DELETE</div>
+        <div class="meta-info">
+          <span><i class="fas fa-user"></i> authors</span>
+          <span><i class="fas fa-file-signature"></i> contract</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. Pubs – Sincronización Ventas Acumuladas (tr_titles_UpdateSales) -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-circle"><i class="fas fa-chart-line"></i></div>
+        <h3>UpdateSales</h3>
+        <span class="badge-bd"><i class="fas fa-book"></i> Pubs</span>
+      </div>
+      <div class="card-body">
+        <p><i class="fas fa-arrow-up"></i> Actualiza <span class="db-name">titles.ytd_sales</span> tras INSERT/UPDATE/DELETE en sales.</p>
+        <div class="code-snippet">tr_titles_UpdateSales<br>FOR INSERT, UPDATE, DELETE</div>
+        <div class="meta-info">
+          <span><i class="fas fa-calculator"></i> SUM(qty)</span>
+          <span><i class="fas fa-sync-alt"></i> sincronización</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. Pubs – Regalías (tr_titleauthor_CheckRoyaltyLimit) -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-circle"><i class="fas fa-coins"></i></div>
+        <h3>CheckRoyaltyLimit</h3>
+        <span class="badge-bd"><i class="fas fa-book"></i> Pubs</span>
+      </div>
+      <div class="card-body">
+        <p><i class="fas fa-percent"></i> La suma de <strong>royaltyper</strong> por título no puede exceder 100%.</p>
+        <div class="code-snippet">tr_titleauthor_CheckRoyaltyLimit<br>FOR INSERT, UPDATE</div>
+        <div class="meta-info">
+          <span><i class="fas fa-user-friends"></i> titleauthor</span>
+          <span><i class="fas fa-crown"></i> &lt;=100%</span>
+          <span class="tag">ROLLBACK</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie + Bibliografía -->
+  <div class="footer-biblio">
+    <div class="biblio">
+      <i class="fas fa-quote-left"></i> 
+      <span>Bibliografía:</span> Microsoft Northwind & Pubs sample databases · 
+      <i>“Triggers en SQL Server”</i> · Documentación oficial · 
+      <i class="fas fa-book-open"></i> Diseño de bases de datos relacionales.
+      <div class="small-note" style="margin-top: 6px;">
+        <i class="fas fa-graduation-cap"></i> Universidad Andina del Cusco · Facultad de Ingeniería y Arquitectura
+      </div>
+    </div>
+    <div class="creditos">
+      <span><i class="fas fa-user-graduate"></i> Andia, Mamani, Pancca, Ramos</span>
+      <span><i class="fas fa-chalkboard-teacher"></i> Hugo Espetia Huamanga</span>
+      <span class="badge-universidad"><i class="fas fa-university"></i> UAC</span>
+    </div>
+  </div>
+
+  <!-- nota final -->
+  <div style="text-align: right; margin-top: 1.2rem; font-size: 0.7rem; color: #2b577b; opacity: 0.7; border-top: 1px solid #d0e0ed; padding-top: 0.8rem;">
+    <i class="fas fa-code"></i> Triggers Northwind (5) + Pubs (5) · Automatización, integridad y auditoría
+  </div>
+</div>
+</body>
+</html>
